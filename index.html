@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eetcafé De Gouwe Gheijt — Hart van Grijpskerke</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--green:#2d5016;--green-mid:#3d6820;--teal:#1a5c4a;--gold:#d4923a;--cream:#faf6ed;--warm:#fff9f0;--text:#1e1a14}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--cream)}
+
+  nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(45,80,22,0.97);backdrop-filter:blur(6px)}
+  .nav-logo{display:flex;flex-direction:column}
+  .nav-logo .name{font-family:'Lora',serif;font-size:1.2rem;color:#fff;font-weight:700}
+  .nav-logo .sub{font-size:.65rem;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase}
+  nav ul{list-style:none;display:flex;gap:24px}
+  nav ul a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+  nav ul a:hover{color:var(--gold)}
+  .nav-btn{background:var(--gold);color:#fff;padding:9px 18px;text-decoration:none;font-weight:600;font-size:.85rem;border-radius:3px}
+
+  .hero{min-height:100vh;background:linear-gradient(to bottom right,rgba(45,80,22,.78),rgba(26,92,74,.6)),url('https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=1600&q=80') center/cover;display:flex;align-items:center;padding:100px 56px 80px}
+  .hero-inner{max-width:700px}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,146,58,.15);border:1px solid rgba(212,146,58,.5);color:var(--gold);padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
+  .hero h1{font-family:'Lora',serif;font-size:clamp(3rem,6vw,5rem);color:#fff;line-height:1.15;margin-bottom:20px}
+  .hero p{color:rgba(255,255,255,.85);font-size:1.05rem;line-height:1.8;font-weight:300;margin-bottom:40px;max-width:520px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-warm{background:var(--gold);color:#fff;padding:13px 28px;border-radius:3px;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .2s}
+  .btn-warm:hover{background:#b87a2e;transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:12px 24px;border-radius:3px;text-decoration:none;font-size:.9rem;transition:all .2s}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  .verhaal-strip{background:var(--green);display:flex;justify-content:center;flex-wrap:wrap;gap:0}
+  .vs-item{padding:20px 44px;text-align:center;color:rgba(255,255,255,.9);border-right:1px solid rgba(255,255,255,.1)}
+  .vs-item:last-child{border-right:none}
+  .vs-icon{font-size:1.4rem;margin-bottom:6px}
+  .vs-text{font-size:.8rem;font-weight:500}
+
+  section{padding:88px 24px}
+  .container{max-width:1060px;margin:0 auto}
+  .tag{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green-mid);margin-bottom:10px;display:block}
+  h2{font-family:'Lora',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin-bottom:18px}
+  .lead{font-size:1rem;color:#5a5040;line-height:1.85;font-weight:300}
+
+  .verhaal{background:var(--warm)}
+  .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .v-img{height:460px;border-radius:4px;overflow:hidden;background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80') center/cover;position:relative}
+  .v-img .caption{position:absolute;bottom:0;left:0;right:0;background:rgba(45,80,22,.9);color:#fff;font-size:.75rem;padding:12px 16px;font-style:italic;text-align:center}
+  .v-text .lead{margin-bottom:28px}
+  .story-block{background:var(--cream);border-left:3px solid var(--gold);padding:20px 20px 20px 24px;margin-bottom:28px;font-style:italic;color:#5a5040;font-size:.93rem;line-height:1.7}
+  .v-points{list-style:none;margin-bottom:32px}
+  .v-points li{display:flex;gap:10px;margin-bottom:12px;font-size:.9rem;color:#5a5040}
+  .v-points li span{color:var(--green-mid);font-size:1rem;flex-shrink:0}
+
+  .menu-sec{background:var(--cream)}
+  .menu-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:20px}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .mi{background:#fff;padding:20px 22px;display:flex;justify-content:space-between;align-items:flex-start;border-radius:3px;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+  .mi-left h4{font-family:'Lora',serif;font-size:1rem;margin-bottom:5px}
+  .mi-left p{font-size:.82rem;color:#888;line-height:1.5}
+  .mi-price{font-weight:700;color:var(--green-mid);font-size:.95rem;white-space:nowrap;margin-left:14px;flex-shrink:0}
+
+  .terras{background:var(--green);text-align:center;padding:72px 24px}
+  .terras .tag{color:rgba(212,146,58,.9)}
+  .terras h2{color:#fff;max-width:500px;margin:0 auto 16px}
+  .terras .lead{color:rgba(255,255,255,.7);max-width:480px;margin:0 auto 40px}
+  .terras-items{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+  .ti{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.88rem;background:rgba(255,255,255,.08);padding:12px 20px;border-radius:20px}
+
+  .reserveer{background:var(--warm)}
+  .r-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  .r-form{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+  .r-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .r-group label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#aaa;margin-bottom:5px}
+  .r-group input,.r-group select,.r-group textarea{width:100%;padding:12px 14px;border:1.5px solid #e0d8cc;border-radius:3px;font-size:.9rem;font-family:inherit;background:#fff}
+  .r-group textarea{height:72px;resize:none}
+  .r-submit{background:var(--green);color:#fff;padding:13px;border:none;border-radius:3px;font-size:.92rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+  .r-submit:hover{background:var(--green-mid)}
+  .r-info h3{font-family:'Lora',serif;font-size:1.5rem;margin-bottom:20px}
+  .r-row-info{display:flex;gap:12px;margin-bottom:16px}
+  .r-row-info .ic{font-size:1.2rem;flex-shrink:0}
+  .r-row-info strong{display:block;font-weight:600;font-size:.88rem;margin-bottom:2px}
+  .r-row-info p{color:#777;font-size:.85rem;line-height:1.5}
+
+  footer{background:var(--green);color:rgba(255,255,255,.55);text-align:center;padding:28px;font-size:.83rem}
+  footer strong{color:var(--gold)}
+
+  @media(max-width:768px){
+    nav{padding:14px 20px}
+    nav ul{display:none}
+    .hero{padding:100px 24px 60px}
+    .v-grid,.r-grid{grid-template-columns:1fr}
+    .v-img{height:260px}
+    .menu-grid{grid-template-columns:1fr}
+    .r-row{grid-template-columns:1fr}
+    .vs-item{padding:14px 20px;border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="name">De Gouwe Gheijt</span>
+    <span class="sub">Eetcafé · Grijpskerke · Zeeland</span>
+  </div>
+  <ul>
+    <li><a href="#verhaal">Ons verhaal</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#reserveren" class="nav-btn">Reserveer</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🌿 Hart van Grijpskerke · Zeeland</div>
+    <h1>Thuis in het dorp,<br>thuis aan tafel</h1>
+    <p>Eetcafé De Gouwe Gheijt is het kloppende hart van Grijpskerke. Gezellig, eerlijk en altijd met een warm welkom — voor locals en fietsers, voor gezinnen en vrienden.</p>
+    <div class="hero-btns">
+      <a href="#reserveren" class="btn-warm">Reserveer een tafel</a>
+      <a href="#verhaal" class="btn-ghost">Ons verhaal</a>
+    </div>
+  </div>
+</section>
+
+<div class="verhaal-strip">
+  <div class="vs-item"><div class="vs-icon">🚲</div><div class="vs-text">Fietscafé</div></div>
+  <div class="vs-item"><div class="vs-icon">🍺</div><div class="vs-text">Zeeuwse bieren</div></div>
+  <div class="vs-item"><div class="vs-icon">🍽️</div><div class="vs-text">Dagverse keuken</div></div>
+  <div class="vs-item"><div class="vs-icon">🌿</div><div class="vs-text">Seizoensgebonden</div></div>
+  <div class="vs-item"><div class="vs-icon">👨‍👩‍👧</div><div class="vs-text">Gezinsvriendelijk</div></div>
+</div>
+
+<section class="verhaal" id="verhaal">
+  <div class="container">
+    <div class="v-grid">
+      <div class="v-img">
+        <div class="caption">"Dat konden we niet laten gebeuren" — Bart & Yvonne</div>
+      </div>
+      <div class="v-text">
+        <span class="tag">Ons verhaal</span>
+        <h2>Het café dat Grijpskerke niet wilde verliezen</h2>
+        <div class="story-block">
+          "Toen de Gouwe Gheijt in 2015 de deuren sloot, liep er iets kapot in het dorp. Twee jaar lang was er geen plek meer om samen te komen. In 2017 zeiden Bart en Yvonne: dat konden we niet laten gebeuren."
+        </div>
+        <p class="lead">Sindsdien is de Gheijt terug — en hoe. Een warme plek voor iedereen uit het dorp, voor fietsers op doorreis, voor gezinnen op zoek naar een eerlijk bord eten.</p>
+        <ul class="v-points" style="margin-top:20px">
+          <li><span>✦</span> Heropend in 2017 na 2 jaar sluiting</li>
+          <li><span>✦</span> Lokale en seizoensgebonden keuken</li>
+          <li><span>✦</span> Officieel fietscafé — altijd welkom na een rit</li>
+          <li><span>✦</span> Zeeuwse sfeer, echte gastvrijheid</li>
+        </ul>
+        <a href="#reserveren" class="btn-warm">Kom langs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <div>
+        <span class="tag">Menukaart</span>
+        <h2>Eerlijk Zeeuws eten</h2>
+      </div>
+      <p class="lead" style="max-width:360px">Geen ingewikkeld verhaal — gewoon goed eten van verse lokale producten.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="mi"><div class="mi-left"><h4>Zeeuwse mosselen</h4><p>Seizoen · friet · salade</p></div><span class="mi-price">€17,50</span></div>
+      <div class="mi"><div class="mi-left"><h4>Dagsoep & brood</h4><p>Vers van de dag</p></div><span class="mi-price">€6,50</span></div>
+      <div class="mi"><div class="mi-left"><h4>Boerenomelet</h4><p>Eieren, seizoensgroenten, kaas, brood</p></div><span class="mi-price">€11,00</span></div>
+      <div class="mi"><div class="mi-left"><h4>Spareribs</h4><p>Langzaam gegaard, BBQ, friet, coleslaw</p></div><span class="mi-price">€21,50</span></div>
+      <div class="mi"><div class="mi-left"><h4>Fietsersbord</h4><p>Groot en stevig — voor na de rit</p></div><span class="mi-price">€14,50</span></div>
+      <div class="mi"><div class="mi-left"><h4>Appeltaart & koffie</h4><p>Huisgemaakt</p></div><span class="mi-price">€7,00</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="terras">
+  <div class="container">
+    <span class="tag">Buiten zitten</span>
+    <h2>Zeeuwse zon op het terras</h2>
+    <p class="lead">Op mooie dagen is ons terras de fijnste plek in het dorp. Geniet van een drankje of een maaltijd buiten, met uitzicht op de Zeeuwse omgeving.</p>
+    <div class="terras-items">
+      <div class="ti">🌞 Zonnig terras</div>
+      <div class="ti">🚲 Fietsenstalling</div>
+      <div class="ti">🐕 Honden welkom</div>
+      <div class="ti">🍺 Lokaal bier</div>
+    </div>
+  </div>
+</section>
+
+<section class="reserveer" id="reserveren">
+  <div class="container">
+    <div class="r-grid">
+      <div>
+        <span class="tag">Reserveren</span>
+        <h2>Kom langs bij de Gheijt</h2>
+        <p class="lead">Reserveer een tafel of kom gewoon binnen lopen. Wij ontvangen u altijd met een glimlach.</p>
+        <form class="r-form" onsubmit="return false;">
+          <div class="r-row">
+            <div class="r-group"><label>Naam</label><input type="text" placeholder="Uw naam" /></div>
+            <div class="r-group"><label>Personen</label><select><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          </div>
+          <div class="r-row">
+            <div class="r-group"><label>Datum</label><input type="date" /></div>
+            <div class="r-group"><label>Tijdstip</label><select><option>12:00</option><option>12:30</option><option>17:30</option><option>18:00</option><option>18:30</option></select></div>
+          </div>
+          <div class="r-group"><label>Bijzonderheden</label><textarea placeholder="Allergieën, speciale wensen..."></textarea></div>
+          <button class="r-submit">Reservering sturen →</button>
+        </form>
+      </div>
+      <div class="r-info" id="contact">
+        <h3>Bezoek ons</h3>
+        <div class="r-row-info"><span class="ic">📍</span><div><strong>Adres</strong><p>Kerkring 8<br>4364 AN Grijpskerke, Zeeland</p></div></div>
+        <div class="r-row-info"><span class="ic">📞</span><div><strong>Telefoon</strong><p>0118 596 423</p></div></div>
+        <div class="r-row-info"><span class="ic">✉️</span><div><strong>Email</strong><p>info@gouwegheijt.nl</p></div></div>
+        <div class="r-row-info"><span class="ic">🕐</span><div><strong>Open</strong><p>Di–Zo: 11:00–22:00<br>Ma: Gesloten</p></div></div>
+        <div class="r-row-info"><span class="ic">🚲</span><div><strong>Fietsers</strong><p>LF-routes vlakbij · fietsenstalling aanwezig</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Eetcafé De Gouwe Gheijt</strong> — Kerkring 8, Grijpskerke, Zeeland<br>
+  <span style="display:block;margin-top:6px;font-size:.78rem">© 2026 · Geopend in 2017 · info@gouwegheijt.nl</span>
+</footer>
+
+</body>
+</html>
